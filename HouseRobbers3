@@ -1,0 +1,24 @@
+# Definition for a binary tree node. 
+# class TreeNode: 
+#     def __init__(self, val=0, left=None, right=None): 
+#         self.val = val 
+#         self.left = left 
+#         self.right = right 
+class Solution: 
+    def rob(self, root: Optional[TreeNode]) -> int: 
+        
+        def dfs(root):
+            if root == None:
+                return [0,0]
+
+            leftChoice = dfs(root.left)
+            rightChoice = dfs(root.right)
+
+            options = [0, 0]
+
+            options[0] = root.val + leftChoice[1] + rightChoice[1]
+            options[1] = max(leftChoice[0], leftChoice[1]) + max(rightChoice[0], rightChoice[1])
+            print(options)
+            return options
+
+        return max(dfs(root))
